@@ -1,15 +1,15 @@
 import React, {FC, useState} from 'react';
-
-import {ECameraScaleLevel} from '@gravity-ui/graph';
 import {Loader} from '@gravity-ui/uikit';
-
-import {YTGraph, useConfig, useElkLayout, useGraphScale} from '../../../../components/YTGraph';
-
+import {
+    BezierMultipointConnection,
+    YTGraph,
+    useConfig,
+    useGraphScale,
+} from '../../../../components/YTGraph';
 import {ProcessedGraph} from '../utils';
-import {useResultProgress} from '../PlanContext';
-import {createBlocks} from './helpers/createBlocks';
 import {QueriesCanvasBlock, QueriesNodeBlock} from './QueriesNodeBlock';
 import {DetailBlock} from './DetailBlock';
+import {useQueriesGraphLayout} from './helpers/useQueriesGraphLayout';
 
 type Props = {
     processedGraph: ProcessedGraph;
@@ -17,13 +17,16 @@ type Props = {
 
 const Graph: FC<Props> = ({processedGraph}) => {
     const {scale, setScale} = useGraphScale();
-    const {config, isBlock} = useConfig<QueriesNodeBlock>({
-        block: QueriesCanvasBlock,
-    });
+    const {config, isBlock} = useConfig<QueriesNodeBlock>(
+        {
+            block: QueriesCanvasBlock,
+        },
+        {connection: BezierMultipointConnection},
+    );
 
     const [loading, setLoading] = useState(true);
 
-    const {data, isLoading} = useQueriesGraphData(processedGraph, scale);
+    const {data, isLoading} = useQueriesGraphLayout(processedGraph, scale);
 
     React.useEffect(() => {
         if (!isLoading) {
@@ -43,16 +46,6 @@ const Graph: FC<Props> = ({processedGraph}) => {
         />
     );
 };
-
-function useQueriesGraphData(progressGraph: ProcessedGraph, scale: ECameraScaleLevel) {
-    const progress = useResultProgress();
-
-    const data = React.useMemo(() => {
-        return createBlocks(progressGraph, progress, scale);
-    }, [progressGraph, scale, progress]);
-
-    return useElkLayout(data);
-}
 
 function renderPopup(props: {data: QueriesNodeBlock}) {
     return <DetailBlock {...props} />;

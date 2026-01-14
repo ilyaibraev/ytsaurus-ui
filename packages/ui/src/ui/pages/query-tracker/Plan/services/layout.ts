@@ -1,15 +1,17 @@
 type ID = string & {__brand: 'NodeId'};
 
-type Edge<NodeId> = {
+export type Edge<NodeId> = {
     from: NodeId;
     to: NodeId;
     arrows?: any;
 };
-type Node<NodeId> = {
+
+export type Node<NodeId> = {
     id: NodeId;
     level: number;
     x?: number;
     y?: number;
+    width?: number;
 };
 
 type Graph<NodeId = any, T extends Node<NodeId> = Node<NodeId>> = Record<
@@ -578,8 +580,15 @@ function findSmallestWidthAlignment(graph: Graph, xss: Record<string, Record<str
     ).align;
 }
 
-function nodeWidth(_graph?: Graph, _v?: ID) {
-    return 100;
+export const DEFAULT_NODE_WIDTH = 100;
+const NODE_GAP = 100;
+
+function nodeWidth(graph?: Graph, v?: ID) {
+    if (graph && v && graph[v]) {
+        const width = graph[v].node.width ?? DEFAULT_NODE_WIDTH;
+        return width + NODE_GAP;
+    }
+    return DEFAULT_NODE_WIDTH + NODE_GAP;
 }
 /*
  * Align the coordinates of each of the layout alignments such that
