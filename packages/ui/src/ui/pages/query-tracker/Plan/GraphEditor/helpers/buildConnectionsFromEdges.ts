@@ -7,6 +7,7 @@ export const buildConnectionsFromEdges = (
     nodePositions: Map<string, TPoint>,
     dotNodeIds: Set<string>,
     blockSizes: Map<string, {width: number; height: number}>,
+    virtualNodeSize?: number,
 ): MultipointConnection[] => {
     // Build adjacency map: from -> [{to, arrows}]
     const adjacency = new Map<string, Array<{to: string; arrows?: Edge<string>['arrows']}>>();
@@ -94,8 +95,8 @@ export const buildConnectionsFromEdges = (
                 const pos = nodePositions.get(chain[i]);
                 if (pos) {
                     points.push({
-                        x: pos.x + DEFAULT_NODE_WIDTH / 2,
-                        y: pos.y + DEFAULT_NODE_WIDTH / 2,
+                        x: pos.x + (virtualNodeSize || DEFAULT_NODE_WIDTH) / 2,
+                        y: pos.y + (virtualNodeSize || DEFAULT_NODE_WIDTH) / 2,
                     });
                 }
             }

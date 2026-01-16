@@ -3,7 +3,7 @@ import {ProcessedGraph} from '../../utils';
 import {ECameraScaleLevel, TPoint} from '@gravity-ui/graph';
 import {QueriesNodeBlock} from '../QueriesNodeBlock';
 import {useResultProgress} from '../../PlanContext';
-import {createBlocks} from './createBlocks';
+import {BLOCK_SIDE, createBlocks} from './createBlocks';
 import {Node, layoutGraph} from '../../services/layout';
 import {buildConnectionsFromEdges} from './buildConnectionsFromEdges';
 import {toaster} from '../../../../../utils/toaster';
@@ -91,6 +91,7 @@ export const useQueriesGraphLayout = (
                     nodePositions,
                     dotNodeIds,
                     blockSizes,
+                    BLOCK_SIDE,
                 );
 
                 setPositionedBlocks(newPositionedBlocks);
